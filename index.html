@@ -65,8 +65,9 @@ em{font-style:italic}
 .kick i{width:12px;height:12px;border-radius:50%;background:var(--grad);display:inline-block}
 h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.2vw,60px);line-height:1.06;letter-spacing:-.01em;color:var(--ink);margin:0 0 16px}
 h1 em{color:var(--accent);font-weight:400}
-.dek{font-family:var(--serif);font-size:19px;line-height:1.35;max-width:60ch;color:var(--text);margin:0;padding:0;list-style:none}
-.dek li{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.dek{font-family:var(--serif);font-size:19px;line-height:1.35;color:var(--text);margin:0;padding:0;list-style:none}
+.dek li{display:flex;align-items:center;gap:12px;margin-bottom:8px;white-space:nowrap}
+html[lang="ja"] .dek{font-size:17px}
 .mpill{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#fff;border-radius:999px;padding:5px 0;width:150px;text-align:center;white-space:nowrap;box-shadow:0 1px 3px rgba(60,0,30,.25);border:1px solid rgba(255,255,255,.5)}
 .mpill.st{background:linear-gradient(120deg,var(--c2),var(--c3))}
 .mpill.ex{background:linear-gradient(120deg,var(--c3),var(--c4))}
@@ -106,7 +107,8 @@ h1 em{color:var(--accent);font-weight:400}
 html[lang="ja"]{--serif:"Source Serif 4","Noto Serif JP","Hiragino Mincho ProN",serif;--sans:"Source Sans 3","Noto Sans JP","Hiragino Sans",sans-serif}
 html[lang="ja"] .k{letter-spacing:.1em}
 html[lang="ja"] .card .nm{word-break:keep-all}
-html[lang="ja"] .claims li{white-space:normal}
+html[lang="ja"] h1{font-size:clamp(30px,3.6vw,50px);white-space:nowrap}
+html[lang="ja"] .claims ul{font-size:13px}
 .ctl button:hover{filter:brightness(.92)}
 .hero-band.collapsed .hero-wrap{padding:12px 48px}
 .hero-band.collapsed .hero{padding-right:180px}
@@ -298,7 +300,7 @@ html[lang="ja"] .claims li{white-space:normal}
       <h2 data-ja="各ステージは独立したソフトウェア。<em>単体でも価値がある</em>">Each stage is software on its own, <em>valuable standalone</em></h2>
       <ul>
         <li data-ja="部分の総和を超える価値。アウトプットで終わらせず、実行を通じて成果を出す">Bigger than the sum of its parts: the outcome through execution, not just the output</li>
-        <li data-ja="複数の複雑なソリューションを連結することで本当の価値を引き出す。それを可能にするのがHAICの仕組み">Unlocking real value by chaining several complex solutions together, made possible by our HAIC system</li>
+        <li data-ja="複数の複雑なソリューションを連結して本当の価値を引き出す。それを可能にするのがHAIC">Unlocking real value by chaining several complex solutions together, made possible by our HAIC system</li>
       </ul>
     </div>
     <div>
