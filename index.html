@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legacy Architect: Strategy Accelerator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+JP:wght@400;500&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --bg:#ffffff; --paper:#fafafa; --ink:#161616; --text:#2a2a2a; --muted:#7a7a7a; --faint:#a8a8a8;
+  --hair:rgba(22,22,22,.14); --hair2:rgba(22,22,22,.07);
+  --c1:#9a4fc9; --c2:#b9479a; --c3:#d7497a; --c4:#e2745c;   /* purple → magenta → pink → coral */
+  --accent:#d9607e; --accent-ink:#b8305c;
+  --rose-bg:#fbeef1; --rose-line:#f3cfd8; --hero-bg:#f9e9ee; --hero-line:#f0cdd7; --grid:rgba(22,22,22,.055); --grid2:rgba(22,22,22,.11);
+  --card:#ffffff; --card-line:rgba(22,22,22,.16); --card-shadow:0 1px 2px rgba(22,22,22,.05);
+  --grad:linear-gradient(135deg,var(--c1),var(--c2) 40%,var(--c3) 70%,var(--c4));
+  --serif:"Source Serif 4",Charter,"Iowan Old Style",Georgia,serif;
+  --sans:"Source Sans 3","Lato","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono","SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --bg:#121216; --paper:#17171c; --ink:#f2f0f1; --text:#d8d5d7; --muted:#9a969a; --faint:#6e6a6e;
+  --hair:rgba(242,240,241,.18); --hair2:rgba(242,240,241,.08);
+  --c1:#b57ae0; --c2:#cf6fb5; --c3:#e8739a; --c4:#ec957e; --accent:#ea7f9a; --accent-ink:#f1a3b6;
+  --rose-bg:#2a1b21; --rose-line:#4a2c37; --hero-bg:#221920; --hero-line:#3c2a33; --grid:rgba(242,240,241,.06); --grid2:rgba(242,240,241,.11); --card:#1b1b21; --card-line:rgba(242,240,241,.2); --card-shadow:none;
+}}
+:root[data-theme="dark"]{
+  --bg:#121216; --paper:#17171c; --ink:#f2f0f1; --text:#d8d5d7; --muted:#9a969a; --faint:#6e6a6e;
+  --hair:rgba(242,240,241,.18); --hair2:rgba(242,240,241,.08);
+  --c1:#b57ae0; --c2:#cf6fb5; --c3:#e8739a; --c4:#ec957e; --accent:#ea7f9a; --accent-ink:#f1a3b6;
+  --rose-bg:#2a1b21; --rose-line:#4a2c37; --hero-bg:#221920; --hero-line:#3c2a33; --grid:rgba(242,240,241,.06); --grid2:rgba(242,240,241,.11); --card:#1b1b21; --card-line:rgba(242,240,241,.2); --card-shadow:none;
+}
+
+/* ---------- base ---------- */
+*{box-sizing:border-box}
+html,body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.42;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.page{max-width:1480px;margin:0 auto;padding:36px 48px 72px}
+.hero-band{color:#fff;background:
+  radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.16),transparent 55%),
+  radial-gradient(90% 80% at 100% 100%,rgba(255,214,170,.28),transparent 60%),
+  radial-gradient(60% 60% at 70% 20%,rgba(255,255,255,.08),transparent 60%),
+  linear-gradient(118deg,#9a4fc9 0%,#b64aa2 28%,#cf4c87 52%,#de5f76 74%,#e47d5f 100%)}
+.hero-band .k{color:rgba(255,255,255,.72)}
+.hero-band .kick i{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.hero-band h1,.hero-band .dek,.hero-band .claims h2{color:#fff}
+.hero-band h1 em,.hero-band .dek em,.hero-band .claims h2 em{color:#ffe0e7}
+.hero-band .claims ul{color:rgba(255,255,255,.9)}
+.hero-band .claims{border-top-color:rgba(255,255,255,.45)}
+.hero-wrap{max-width:1480px;margin:0 auto;padding:48px 48px 32px;position:relative}
+.pill{position:absolute;right:48px;top:22px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#b8305c;background:#fff;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:7px 14px;box-shadow:0 1px 3px rgba(60,0,30,.18)}
+.pill:hover{background:#ffe0e7}
+.hero-band.collapsed .pill{top:50%;transform:translateY(-50%)}
+.k{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.k.accent{color:var(--accent-ink)}
+em{font-style:italic}
+
+/* ---------- hero ---------- */
+.hero{margin:0}
+.hero-top{display:block}
+.kick{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.kick i{width:12px;height:12px;border-radius:50%;background:var(--grad);display:inline-block}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.2vw,60px);line-height:1.06;letter-spacing:-.01em;color:var(--ink);margin:0 0 16px}
+h1 em{color:var(--accent);font-weight:400}
+.dek{font-family:var(--serif);font-size:19px;line-height:1.35;max-width:60ch;color:var(--text);margin:0;padding:0;list-style:none}
+.dek li{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.mpill{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#fff;border-radius:999px;padding:5px 0;width:150px;text-align:center;white-space:nowrap;box-shadow:0 1px 3px rgba(60,0,30,.25);border:1px solid rgba(255,255,255,.5)}
+.mpill.st{background:linear-gradient(120deg,var(--c2),var(--c3))}
+.mpill.ex{background:linear-gradient(120deg,var(--c3),var(--c4))}
+.mpill.mo{background:linear-gradient(120deg,var(--c1),var(--c2))}
+.dek em{color:var(--accent)}
+.hero-r{padding:20px 22px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.94);border-radius:12px;color:#161616}
+.hero-r .k{color:var(--accent-ink)}
+.hero-r .k{display:block;margin-bottom:10px;color:#b8305c}
+.hero-r ul{margin:0;padding:0;list-style:none;font-size:14.5px;line-height:1.4;color:#2a2a2a}
+.hero-r li{position:relative;padding-left:14px;margin-bottom:5px}
+.hero-r li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--c3)}
+.hero-r li b{color:#161616}
+.hero-r b{font-weight:600}
+.claims{display:grid;grid-template-columns:repeat(2,1fr);column-gap:48px;margin-top:30px;padding-top:22px;border-top:1px solid var(--ink)}
+.claims .k{display:block;margin-bottom:10px}
+.claims h2{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.15;color:var(--ink);margin:0 0 10px;letter-spacing:-.005em}
+.claims h2 em{color:var(--accent)}
+.claims ul{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.4}
+.claims li{white-space:nowrap}
+.claims li{position:relative;padding-left:14px;margin-bottom:5px}
+.claims li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.7}
+.bar{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin:0 0 14px}
+.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--hair);border-radius:999px;padding:3px}
+.tabs button{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-radius:999px;padding:6px 14px;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:#fff;background:var(--ink)}
+.grid[data-view="strategy"] [data-mode]:not([data-mode="strategy"]),
+.grid[data-view="execution"] [data-mode]:not([data-mode="execution"]),
+.grid[data-view="monitoring"] [data-mode]:not([data-mode="monitoring"]){display:none}
+.grid[data-view="strategy"] .sep{display:none}
+.ctl{display:flex;gap:6px;justify-content:flex-end}
+.ctl button{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;border:1px solid transparent;border-radius:999px;padding:7px 14px;background:var(--c1);box-shadow:0 1px 2px rgba(22,22,22,.12)}
+.ctl #openAll{background:var(--c1)}
+.ctl #closeAll{background:var(--c3)}
+.ctl #theme{background:var(--c4)}
+.ctl #lang{background:#1c1c1c}
+html[lang="ja"]{--serif:"Source Serif 4","Noto Serif JP","Hiragino Mincho ProN",serif;--sans:"Source Sans 3","Noto Sans JP","Hiragino Sans",sans-serif}
+html[lang="ja"] .k{letter-spacing:.1em}
+html[lang="ja"] .card .nm{word-break:keep-all}
+html[lang="ja"] .claims li{white-space:normal}
+.ctl button:hover{filter:brightness(.92)}
+.hero-band.collapsed .hero-wrap{padding:12px 48px}
+.hero-band.collapsed .hero{padding-right:180px}
+.hero-band.collapsed .kick,.hero-band.collapsed .dek,.hero-band.collapsed .hero-r,.hero-band.collapsed .claims{display:none}
+.hero-band.collapsed .hero-top{display:block}
+.hero-band.collapsed h1{font-size:22px;margin:0;line-height:1.2}
+
+/* ---------- grid ---------- */
+.grid{position:relative}
+.rail{position:absolute;left:-46px;top:0;width:46px;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.rail .ln{fill:none;stroke-width:1.5;stroke-opacity:.6;stroke-linecap:round}
+.rail .ball{stroke:var(--bg);stroke-width:2}
+.rail .tie{stroke-width:1;stroke-opacity:.45}
+.rail .halo{fill:none;stroke-width:1.5;stroke-opacity:.5;transform-box:fill-box;transform-origin:center;animation:halo 2.4s ease-out infinite}
+@keyframes halo{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.rail .num{font-family:var(--mono);font-size:11px;font-weight:500;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.rail .arr{fill:none;stroke-width:1.5;stroke-opacity:.8;stroke-linecap:round;stroke-linejoin:round}
+.grid{--cols:minmax(200px,18%) minmax(0,1fr) minmax(0,1fr) minmax(240px,26%);--gap:28px}
+.hrow .pad{padding-left:15px}
+.hrow{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:var(--cols);column-gap:var(--gap);padding:11px 0 10px;background:#1c1c1c;border-radius:6px}
+.hrow .k{color:rgba(255,255,255,.78)}
+.hrow .k:first-child{padding-left:15px}
+.row{display:grid;grid-template-columns:var(--cols);column-gap:var(--gap);align-items:start;padding:12px 10px;margin:0 -10px;border-radius:10px;background:color-mix(in srgb,var(--c1) 11%,rgba(255,255,255,.4));-webkit-backdrop-filter:blur(7px) saturate(1.3);backdrop-filter:blur(7px) saturate(1.3);border:1px solid rgba(255,255,255,.85);box-shadow:0 1px 2px rgba(22,22,22,.04),inset 0 0 0 1px rgba(22,22,22,.03);border-bottom:1px solid var(--hair);position:relative}
+.row.sub{padding:10px 10px;border-bottom:1px solid var(--hair2)}
+.row.sub + .row:not(.sub){border-top:1px solid var(--hair);margin-top:-1px}
+.row > .cell{min-width:0}
+.sep{height:56px;margin:0;position:relative}
+.sep::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed var(--ink);opacity:.55}
+.sep::after{content:"";position:absolute;left:19px;top:0;bottom:0;border-left:2px dashed var(--ink);opacity:.55}
+.sep .k{position:absolute;right:0;top:50%;transform:translateY(-50%);padding:4px 0 4px 14px;background:var(--bg);color:var(--ink)}
+.row:has(+ .sep){border-bottom:0}
+.beyond{background:rgba(120,120,128,.05);border:1px dashed rgba(120,120,128,.45);border-radius:12px;padding:8px 14px 10px}
+.beyond-h{font-family:var(--serif);font-weight:400;font-size:18px;color:var(--ink);margin:6px 0 8px 4px}
+.beyond .row:first-child{border-top:0}
+.beyond .row:last-child{border-bottom:0}
+.grid[data-view="strategy"] .beyond{display:none}
+.mode .card{min-height:72px}
+.beyond .row,.beyond > section.row:nth-of-type(even){margin:0;padding-left:0;padding-right:0;background:rgba(120,120,128,.09);border-color:rgba(120,120,128,.18)}
+
+/* ---------- stage card ---------- */
+.card{display:grid;grid-template-columns:auto 1fr auto;column-gap:10px;align-items:center;width:100%;text-align:left;background:color-mix(in srgb,var(--mkc,var(--c1)) 9%,var(--card));border:1px solid color-mix(in srgb,var(--mkc,var(--c1)) 45%,var(--card-line));border-radius:8px;padding:9px 12px;box-shadow:var(--card-shadow);transition:border-color .15s}
+.card:hover{border-color:var(--mkc,var(--ink));background:color-mix(in srgb,var(--mkc,var(--c1)) 14%,var(--card))}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card .mk{width:7px;height:22px;border-radius:4px;background:var(--mkc,var(--c1))}
+.card .nm{font-family:var(--serif);font-size:17px;line-height:1.15;color:var(--ink)}
+.card .nm small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.card .ch{width:14px;height:14px;color:var(--muted);transition:transform .2s}
+.card .ch svg{width:14px;height:14px;display:block}
+.row.open .card .ch{transform:rotate(180deg)}
+.grid > section.row:nth-of-type(even),.beyond > section.row:nth-of-type(even){background:color-mix(in srgb,var(--c4) 13%,rgba(255,255,255,.4))}
+.row + .row,.sep + .row{margin-top:6px}
+.row.open .card{border-color:var(--mkc,var(--ink));box-shadow:inset 0 0 0 1px var(--mkc,var(--ink))}
+.row.sub .card{padding:7px 10px}
+.row.sub .card .nm{font-size:15px}
+.row.sub .card .mk{height:18px;width:6px}
+.mode .card{color:#fff;border-color:transparent;box-shadow:0 2px 6px rgba(60,0,30,.18)}
+#execution .card{background:linear-gradient(120deg,var(--c3),var(--c4))}
+#performance .card{background:linear-gradient(120deg,var(--c1),var(--c2))}
+.mode .card .mk{background:#fff;border:0}
+.mode .card .nm,.mode .card .nm small,.mode .card .ch{color:#fff}
+.mode .card .nm small{color:rgba(255,255,255,.8)}
+.mode .card:hover{filter:brightness(1.06)}
+.row.open.mode .card{box-shadow:0 0 0 2px #fff,0 0 0 3px var(--mkc)}
+.tag{margin-left:6px;vertical-align:1px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);border:1px solid var(--rose-line);background:var(--rose-bg);border-radius:999px;padding:2px 8px;white-space:nowrap}
+
+/* branch stem for the Analysis sub-cards */
+.row.sub .cell.stage{position:relative;padding-left:34px;align-self:stretch}
+.row.sub .cell.stage::before{content:"";position:absolute;left:17px;top:-11px;bottom:-11px;border-left:1.5px solid var(--hair)}
+.row.sub.last .cell.stage::before{bottom:auto;height:28px}
+.row.sub .cell.stage::after{content:"";position:absolute;left:17px;top:17px;width:14px;border-top:1.5px solid var(--hair)}
+.row.parent .cell.stage{align-self:stretch;display:grid;grid-template-rows:auto 1fr}
+.row.parent .stem{margin:0 0 -15px 17px;border-left:1.5px solid var(--hair);min-height:14px}
+
+/* ---------- closed / open content ---------- */
+.sum{grid-column:2 / span 2;color:var(--text);font-size:14px;align-self:start;margin:0;background:var(--card);border:1px solid var(--card-line);border-radius:8px;padding:10px 14px;box-shadow:var(--card-shadow)}
+.sum{list-style:none}
+.sum li{position:relative;padding-left:12px;margin-bottom:4px}
+.sum li:last-child{margin-bottom:0}
+.sum li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--mkc,var(--c1))}
+.row.open .sum{display:none}
+.pair{display:none;grid-column:2 / span 2;grid-template-columns:subgrid;align-items:stretch}
+.row.open .pair{display:grid}
+.det{display:none}
+.row.open .det{display:block;animation:in .22s ease-out;background:var(--card);border:1px solid var(--card-line);border-radius:8px;padding:12px 14px;box-shadow:var(--card-shadow);align-self:start}
+.row.open .pair .det{align-self:stretch}
+.pair{row-gap:8px}
+.row.open .haicbox{grid-column:2;align-self:start;background:var(--rose-bg);border-color:var(--rose-line);padding:7px 14px;font-size:13.5px;color:var(--ink);box-shadow:none}
+.haicbox b{color:var(--accent-ink);font-weight:600;margin-right:2px}
+@keyframes in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.det .k{display:block;margin-bottom:8px}
+.det ul{list-style:none;margin:0;padding:0}
+.det li{position:relative;padding:0 0 0 12px;margin:0 0 6px;font-size:13.5px}
+.det li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--mkc,var(--c1))}
+.haic-li{display:block;margin:10px 0 0;padding:6px 12px!important;border-radius:6px;background:var(--rose-bg);border:1px solid var(--rose-line);color:var(--ink);font-size:13.5px}
+.haic-li::before{display:none}
+.haic-li b{color:var(--accent-ink);font-weight:600;margin-right:2px}
+.det li b{font-weight:600;color:var(--ink)}
+.haic{margin-top:12px;padding-top:10px;border-top:1px solid var(--hair2);font-size:12.5px}
+.haic .k{margin-bottom:6px}
+.haic div{display:grid;grid-template-columns:52px 1fr;column-gap:8px;margin-bottom:3px}
+.haic div span:first-child{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+
+/* screenshot slot */
+.shot{margin:0}
+.shot .fr{aspect-ratio:16/9;border:1px solid var(--hair);border-radius:8px;background:var(--paper);display:grid;place-items:center;overflow:hidden;position:relative}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top left;display:none}
+.shot.has img{display:block;height:auto;object-fit:fill}
+.shot.has .fr{aspect-ratio:auto}
+.shot.has .ph{display:none}
+.shot .ph{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);text-align:center;line-height:1.8}
+.shot figcaption{margin-top:6px;font-size:12px;color:var(--muted)}
+
+.ft{display:flex;justify-content:space-between;margin-top:48px;padding-top:14px;border-top:1px solid var(--hair)}
+
+/* ---------- responsive ---------- */
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .row{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)} }
+:root[data-theme="dark"] .row{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
+@media (max-width:1100px){
+  .hero-top{grid-template-columns:1fr;row-gap:24px}
+  .hero-r{max-width:60ch}
+  .grid{position:relative}
+.rail{position:absolute;left:-46px;top:0;width:46px;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.rail .ln{fill:none;stroke-width:1.5;stroke-opacity:.6;stroke-linecap:round}
+.rail .ball{stroke:var(--bg);stroke-width:2}
+.rail .tie{stroke-width:1;stroke-opacity:.45}
+.rail .halo{fill:none;stroke-width:1.5;stroke-opacity:.5;transform-box:fill-box;transform-origin:center;animation:halo 2.4s ease-out infinite}
+@keyframes halo{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.rail .num{font-family:var(--mono);font-size:11px;font-weight:500;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.rail .arr{fill:none;stroke-width:1.5;stroke-opacity:.8;stroke-linecap:round;stroke-linejoin:round}
+.grid{--cols:minmax(200px,22%) minmax(0,1fr) minmax(0,1fr);--gap:28px}
+  .hrow .h4,.cell.shotc{display:none}
+}
+@media (max-width:760px){
+  .page{padding:24px 16px 48px}
+  .hero-wrap{padding:32px 16px 28px}
+  .hero-band.collapsed .hero-wrap{padding:10px 16px}
+  .bar{flex-direction:column;align-items:flex-start;gap:10px}
+  .tabs{flex-wrap:wrap;border-radius:14px}
+  .pill{right:16px;top:12px}
+  .hero-band.collapsed .hero{padding-right:150px}
+  .hero-top{grid-template-columns:1fr;row-gap:20px}
+  .claims{grid-template-columns:1fr;row-gap:18px}
+  .grid{position:relative}
+.rail{position:absolute;left:-46px;top:0;width:46px;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.rail .ln{fill:none;stroke-width:1.5;stroke-opacity:.6;stroke-linecap:round}
+.rail .ball{stroke:var(--bg);stroke-width:2}
+.rail .tie{stroke-width:1;stroke-opacity:.45}
+.rail .halo{fill:none;stroke-width:1.5;stroke-opacity:.5;transform-box:fill-box;transform-origin:center;animation:halo 2.4s ease-out infinite}
+@keyframes halo{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.rail .num{font-family:var(--mono);font-size:11px;font-weight:500;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.rail .arr{fill:none;stroke-width:1.5;stroke-opacity:.8;stroke-linecap:round;stroke-linejoin:round}
+.grid{--cols:1fr;--gap:0}
+  .pair{grid-column:1;grid-template-columns:1fr;row-gap:12px}
+  .row.open .haicbox{grid-column:1}
+  .hrow{display:none}
+  .row{row-gap:14px}
+  .row.sub .cell.stage{padding-left:24px}
+  .row.sub .cell.stage::before,.row.sub .cell.stage::after,.row.parent .stem{display:none}
+}
+@media print{
+  .page{padding:0;max-width:none}
+  .bar{display:none}
+  .hero-band.collapsed .kick,.hero-band.collapsed .dek,.hero-band.collapsed .hero-r,.hero-band.collapsed .claims{display:block}
+  .det{display:block!important}
+  .row{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="hero-band"><div class="hero-wrap">
+<button type="button" class="pill" id="heroToggle" aria-expanded="true" data-ja="ヘッダーを閉じる">Collapse header</button>
+<header class="hero">
+  <div class="hero-top">
+    <div class="hero-l">
+      <div class="kick"><span class="mpill st" data-ja="戦略モード">Strategy mode</span></div>
+      <h1>Legacy Architect: <em>Strategy Accelerator</em></h1>
+      <ul class="dek">
+        <li><span class="mpill ex" data-ja="実行モード">Execution mode</span>Legacy Architect: Execution Citadel</li>
+        <li><span class="mpill mo" data-ja="モニタリングモード">Monitoring mode</span>Legacy Architect: Performance Watchtower</li>
+      </ul>
+    </div>
+  </div>
+  <div class="claims">
+    <div>
+      <span class="k" data-ja="モジュール型">Modular</span>
+      <h2 data-ja="各ステージは独立したソフトウェア。<em>単体でも価値がある</em>">Each stage is software on its own, <em>valuable standalone</em></h2>
+      <ul>
+        <li data-ja="複数のプラットフォームを一つのワークフローにつなげた、初めての仕組み">First to line up several platforms into one workflow</li>
+        <li data-ja="部分の総和を超える価値。アウトプットで終わらせず、実行を通じて成果を出す">Bigger than the sum of its parts: the outcome through execution, not just the output</li>
+      </ul>
+    </div>
+    <div>
+      <span class="k">HAIC</span>
+      <h2 data-ja="人とAIの協働（HAIC）が、<em>より長いワークフロー</em>を可能にする">Human-AI Collaboration (HAIC) unlocks <em>longer workflows</em></h2>
+      <ul>
+        <li data-ja="AIが仕事を加速し、人の仕事を拡張する">AI accelerates work and augments human work</li>
+        <li data-ja="人が判断を担い、AIの力を引き出す">Humans retain judgement and amplify AI</li>
+        <li data-ja="LLMにとどまらない堅牢なガードレールとエンジニアリングで、信頼性を高め、誤りを減らす">Robust guardrails and engineering beyond LLMs, for credibility and fewer errors</li>
+      </ul>
+    </div>
+  </div>
+</header>
+</div></div>
+
+<div class="page">
+
+<div class="bar">
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true" data-mode="all" data-ja="全体ビュー">Combined view</button>
+    <button type="button" role="tab" aria-selected="false" data-mode="strategy" data-ja="戦略モード">Strategy mode</button>
+    <button type="button" role="tab" aria-selected="false" data-mode="execution" data-ja="実行モード">Execution mode</button>
+    <button type="button" role="tab" aria-selected="false" data-mode="monitoring" data-ja="モニタリングモード">Monitoring mode</button>
+  </div>
+<div class="ctl">
+    <button type="button" id="openAll" data-ja="すべて開く">Open all</button>
+    <button type="button" id="closeAll" data-ja="すべて閉じる">Close all</button>
+    <button type="button" id="theme" aria-label="Switch theme" data-ja="テーマ">Theme</button>
+    <button type="button" id="lang" aria-label="Switch language">日本語</button>
+  </div>
+</div>
+
+<div class="grid" id="grid">
+  <svg class="rail" id="rail" aria-hidden="true"></svg>
+
+  <div class="hrow">
+    <span class="k" data-ja="ステージ">Stage</span>
+    <span class="k pad" data-ja="コア">Core</span>
+    <span class="k pad" data-ja="その他・補助機能">Other / Supporting features</span>
+    <span class="k h4" data-ja="製品画面">In the product</span>
+  </div>
+
+  <!-- 1 · Context -->
+  <section class="row" id="context" data-mode="strategy" style="--mkc:var(--c1)">
+    <div class="cell stage">
+      <button type="button" class="card" aria-expanded="false" aria-controls="context-d">
+        <span class="mk"></span>
+        <span class="nm"><small data-ja="ステージ 1">Stage 1</small><span data-ja="コンテキスト収集">Context Gathering</span></span>
+        <span class="ch"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6l5 5 5-5"/></svg></span>
+      </button>
+    </div>
+    <div class="pair">
+    <div class="cell det" id="context-d">
+      <ul>
+        <li data-ja="ガイド付きコンテキスト収集">Guided Context Gathering</li>
+        <li data-ja="文書の自動インデックス化（RAG）">Automated Document Indexing (RAG)</li>
+        <li data-ja="コンテキストの処理と構造化">Context Processing and Structuring</li>
+      </ul>
+    </div>
+    <div class="cell det">
+      <ul>
+        <li data-ja="音声によるインタビュー">Voice Mode for Interview</li>
+        <li data-ja="協力者の割り当て">Ability to Assign Contributor</li>
+        <li data-ja="コンテキストバンク">Context Bank</li>
+      </ul>
+    </div>
+    <div class="cell det haicbox" data-ja="<b>HAIC：</b>結果に関与できる"><b>HAIC:</b> Ability to engage with results</div>
+    </div>
+    <div class="cell det shotc">
+      <figure class="shot" data-src="shots/context.png"><div class="fr"><img alt="Context Gathering screen"><span class="ph">Screenshot<br>shots/context.png</span></div></figure>
+    </div>
+  </section>
+
+  <!-- 2 · Analysis (parent) -->
+  <section class="row parent" id="analysis" data-mode="strategy" style="--mkc:var(--c2)">
+    <div class="cell stage">
+      <button type="button" class="card group" aria-expanded="false">
+        <span class="mk"></span>
+        <span class="nm"><small data-ja="ステージ 2">Stage 2</small><span data-ja="分析">Analysis</span></span>
+        <span class="ch"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6l5 5 5-5"/></svg></span>
+      </button>
+      <span class="stem" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <!-- 2a · Analysis step -->
+  <section class="row sub" id="analysis-1" data-mode="strategy" style="--mkc:var(--c2)">
+    <div class="cell stage">
+      <button type="button" class="card" aria-expanded="false" aria-controls="analysis-1-d">
+        <span class="mk"></span>
+        <span class="nm" data-ja="分析">Analysis</span>
+        <span class="ch"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6l5 5 5-5"/></svg></span>
+      </button>
+    </div>
+    <div class="pair">
+    <div class="cell det" id="analysis-1-d">
+      <ul>
+        <li data-ja="分析ライブラリ">Analytics Library</li>
+        <li data-ja="エージェント型の外部リサーチ">Agentic External Research</li>
+      </ul>
+    </div>
+    <div class="cell det">
+      <ul>
+        <li data-ja="ベースライン評価">Baseline Evaluation</li>
+        <li data-ja="目標の分類">Goal Categorization</li>
+        <li data-ja="方向性の設定">Direction Setting</li>
+      </ul>
+    </div>
+    <div class="cell det haicbox" data-ja="<b>HAIC：</b>結果に関与できる"><b>HAIC:</b> Ability to engage with results</div>
+    </div>
+    <div class="cell det shotc">
+      <figure class="shot" data-src="shots/analysis-results.png"><div class="fr"><img alt="Analysis results screen"><span class="ph">Screenshot<br>shots/analysis-results.png</span></div></figure>
+    </div>
+  </section>
+
+  <!-- 2b · Diagnosis -->
+  <section class="row sub" id="diagnosis" data-mode="strategy" style="--mkc:var(--c2)">
+    <div class="cell stage">
+      <button type="button" class="card" aria-expanded="false" aria-controls="diagnosis-d">
+        <span class="mk"></span>
+        <span class="nm" data-ja="診断">Diagnosis</span>
+        <span class="ch"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6l5 5 5-5"/></svg></span>
+      </button>
+    </div>
+    <div class="pair">
+    <div class="cell det" id="diagnosis-d">
+      <ul>
+        <li data-ja="ギャップ分析">Gap Analysis</li>
+        <li data-ja="原因の評価">Cause Evaluation</li>
+        <li data-ja="診断の策定">Diagnosis Formulation</li>
+      </ul>
+    </div>
+    <div class="cell det">
+      <ul>
+        <li data-ja="分析の統合">Synthesizing Analysis</li>
+        <li data-ja="緊張と矛盾の洗い出し">Surfacing Tensions and Contradictions</li>
+        <li data-ja="根本原因の特定">Uncovering Root Causes</li>
+      </ul>
+    </div>
+    <div class="cell det haicbox" data-ja="<b>HAIC：</b>結果に関与できる"><b>HAIC:</b> Ability to engage with results</div>
+    </div>
+    <div class="cell det shotc">
+      <figure class="shot" data-src="shots/diagnosis.png"><div class="fr"><img alt="Diagnosis screen"><span class="ph">Screenshot<br>shots/diagnosis.png</span></div></figure>
+    </div>
+  </section>
+
+  <!-- 2c · Alternatives -->
+  <section class="row sub last" id="alternatives" data-mode="strategy" style="--mkc:var(--c2)">
+    <div class="cell stage">
+      <button type="button" class="card" aria-expanded="false" aria-controls="alternatives-d">
+        <span class="mk"></span>
+        <span class="nm" data-ja="戦略代替案">Alternatives</span>
+        <span class="ch"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6l5 5 5-5"/></svg></span>
+      </button>
+    </div>
+    <div class="pair">
+    <div class="cell det" id="alternatives-d">
+      <ul>
+        <li data-ja="代替案立案エンジン">Alternatives Generation Engine</li>
+        <li data-ja="代替案のランキング">Alternatives Ranking</li>
+      </ul>
+    </div>
+    <div class="cell det">
+      <ul>
+        <li data-ja="推奨代替案の提示">Alternative Recommendation</li>
+        <li data-ja="ユーザーによる代替案の選択">User Selected Alternative</li>
+        <li data-ja="別の代替案から戦略を再実行できる">Ability to Re-run Strategy from a Different Alternative</li>
+      </ul>
+    </div>
+    <div class="cell det haicbox" data-ja="<b>HAIC：</b>結果に関与できる"><b>HAIC:</b> Ability to engage with results</div>
+    </div>
+    <div class="cell det shotc">
+      <figure class="shot" data-src="shots/alternatives.png"><div class="fr"><img alt="Alternatives screen"><span class="ph">Screenshot<br>shots/alternatives.png</span></div></figure>
+    </div>
+  </section>
+
+  <!-- 3 · Strategy -->
+  <section class="row" id="strategy" data-mode="strategy" style="--mkc:var(--c3)">
+    <div class="cell stage">
+      <button type="button" class="card" aria-expanded="false" aria-controls="strategy-d">
+        <span class="mk"></span>
+        <span class="nm"><small data-ja="ステージ 3">Stage 3</small><span data-ja="戦略">Strategy</span></span>
+        <span class="ch"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6l5 5 5-5"/></svg></span>
+      </button>
+    </div>
+    <div class="pair">
+    <div class="cell det" id="strategy-d">
+      <ul>
+        <li data-ja="エージェント型の戦略アセンブリ：オーケストレーターとサブエージェント">Agentic Strategy Assembly: Orchestrator and Sub-agents</li>
+      </ul>
+    </div>
+    <div class="cell det">
+      <ul>
+        <li data-ja="戦略と根拠の紐づけ">Justification Connection to Strategy</li>
+        <li data-ja="分析との明示的な整合">Explicit Alignment with Analysis</li>
+        <li data-ja="複数形式の成果物">Multi-format Deliverables</li>
+      </ul>
+    </div>
+    <div class="cell det haicbox" data-ja="<b>HAIC：</b>結果に関与できる"><b>HAIC:</b> Ability to engage with results</div>
+    </div>
+    <div class="cell det shotc">
+      <figure class="shot" data-src="shots/strategy.png"><div class="fr"><img alt="Strategy report screen"><span class="ph">Screenshot<br>shots/strategy.png</span></div></figure>
+    </div>
+  </section>
+
+  <!-- 4 · Implementation -->
+  <section class="row" id="implementation" data-mode="strategy" style="--mkc:var(--c4)">
+    <div class="cell stage">
+      <button type="button" class="card" aria-expanded="false" aria-controls="implementation-d">
+        <span class="mk"></span>
+        <span class="nm"><small data-ja="ステージ 4">Stage 4</small><span data-ja="実行計画">Implementation</span></span>
+        <span class="ch"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6l5 5 5-5"/></svg></span>
+      </button>
+    </div>
+    <div class="pair">
+    <div class="cell det" id="implementation-d">
+      <ul>
+        <li data-ja="実行マップの作成">Execution Mapping</li>
+        <li data-ja="戦略メモリの立ち上げ">Strategic Memory Initiation</li>
+      </ul>
+    </div>
+    <div class="cell det">
+      <ul>
+        <li data-ja="ロードマップ策定">Roadmapping</li>
+        <li data-ja="目標から最小のタスクまでの分解">Breakdown from Goal to the Smallest Task</li>
+        <li data-ja="90日計画">90 Day Plan</li>
+        <li data-ja="実行モードとの連携">Integration with Execution Mode</li>
+      </ul>
+    </div>
+    <div class="cell det haicbox" data-ja="<b>HAIC：</b>結果に関与できる"><b>HAIC:</b> Ability to engage with results</div>
+    </div>
+    <div class="cell det shotc">
+      <figure class="shot" data-src="shots/implementation.png"><div class="fr"><img alt="Execution Map screen"><span class="ph">Screenshot<br>shots/implementation.png</span></div></figure>
+    </div>
+  </section>
+
+  <div class="sep" data-mode="strategy"><span class="k" data-ja="戦略策定のその先へ">Beyond strategy development</span></div>
+
+  <div class="beyond">
+    <h3 class="beyond-h" data-ja="その他のモード">Additional modes</h3>
+  <!-- 5 · Execution mode -->
+  <section class="row mode" id="execution" data-mode="execution" style="--mkc:var(--c4)">
+    <div class="cell stage">
+      <button type="button" class="card" aria-expanded="false" aria-controls="execution-d">
+        <span class="mk"></span>
+        <span class="nm"><small data-ja="モード">Mode</small><span data-ja="実行">Execution</span></span>
+        <span class="ch"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6l5 5 5-5"/></svg></span>
+      </button>
+    </div>
+    <div class="pair">
+    <div class="cell det" id="execution-d">
+      <ul>
+        <li data-ja="ライブ・マスタースケジュール">Live Master Schedule</li>
+        <li data-ja="時系列コンテキストグラフ">Temporal context graph</li>
+        <li data-ja="実行フィードバック">Execution feedback</li>
+      </ul>
+    </div>
+    <div class="cell det">
+      <ul>
+        <li data-ja="実行ダッシュボードとデイリーアドバイザー">Execution Dashboard and Daily Advisor</li>
+        <li data-ja="カウンシルと意思決定マップ">The Council and Decision Map</li>
+        <li data-ja="シミュレーションルーム">Simulation Room</li>
+        <li data-ja="ワークロード管理：社内リソース、外部人材、AIツール、ワークフローの自動化">Workload Manager: internal resources, outsourced labor, AI tools, workflow automation</li>
+        <li data-ja="ビジネスセンター：事業プロフィール、戦略、実行計画、レポート、資料">Business Center: profile, strategy, implementation, reports, documents</li>
+      </ul>
+    </div>
+    <div class="cell det haicbox" data-ja="<b>HAIC：</b>結果に関与できる"><b>HAIC:</b> Ability to engage with results</div>
+    </div>
+    <div class="cell det shotc">
+      <figure class="shot" data-src="shots/execution.png"><div class="fr"><img alt="Execution Dashboard screen"><span class="ph">Screenshot<br>shots/execution.png</span></div></figure>
+    </div>
+  </section>
+
+  <!-- 6 · Performance Monitoring mode -->
+  <section class="row mode" id="performance" data-mode="monitoring" style="--mkc:var(--c3)">
+    <div class="cell stage">
+      <button type="button" class="card" aria-expanded="false" aria-controls="performance-d">
+        <span class="mk"></span>
+        <span class="nm"><small data-ja="モード">Mode</small><span data-ja="パフォーマンス・<wbr>モニタリング">Performance Monitoring</span></span>
+        <span class="ch"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6l5 5 5-5"/></svg></span>
+      </button>
+    </div>
+    <div class="pair">
+    <div class="cell det" id="performance-d">
+      <ul>
+        <li data-ja="計画から引き継ぐKPI">KPIs carried from the plan</li>
+        <li data-ja="次の戦略へのフィードバック">Feedback into the next strategy</li>
+      </ul>
+    </div>
+    <div class="cell det">
+      <ul>
+        <li data-ja="範囲は今後定義">Scope to be defined</li>
+      </ul>
+    </div>
+    <div class="cell det haicbox" data-ja="<b>HAIC：</b>結果に関与できる"><b>HAIC:</b> Ability to engage with results</div>
+    </div>
+    <div class="cell det shotc">
+      <figure class="shot" data-src="shots/performance.png"><div class="fr"><img alt="Performance Monitoring screen"><span class="ph">Screenshot<br>shots/performance.png</span></div></figure>
+    </div>
+  </section>
+
+  </div>
+
+</div>
+
+<footer class="ft">
+  <span class="k">Legacy Architect · Strategy Accelerator</span>
+  <span class="k" data-ja="4つのステージ・2つのモード・1つのシステム">Four stages · two modes · one system</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  const rows=[...document.querySelectorAll('.row')];
+  function set(row,open){row.classList.toggle('open',open);row.querySelector('.card').setAttribute('aria-expanded',String(open));}
+  rows.forEach(r=>{const c=r.querySelector('.card');if(c.classList.contains('group'))return;c.addEventListener('click',()=>set(r,!r.classList.contains('open')));});
+  const grp=document.querySelector('.card.group');if(grp){const subs=rows.filter(r=>r.classList.contains('sub'));grp.addEventListener('click',()=>{const open=!subs.every(r=>r.classList.contains('open'));subs.forEach(r=>set(r,open));grp.closest('.row').classList.toggle('open',open);grp.setAttribute('aria-expanded',String(open));});}
+  document.getElementById('openAll').onclick=()=>rows.forEach(r=>set(r,true));
+  document.getElementById('closeAll').onclick=()=>rows.forEach(r=>set(r,false));
+  const rail=document.getElementById('rail');
+  function drawRail(){
+    const g=document.getElementById('grid'),gr=g.getBoundingClientRect(),OX=46;
+    const ids=['context','analysis','analysis-1','diagnosis','alternatives','strategy','implementation','execution','performance'];
+    const pts=[];
+    const h=g.querySelector('.hrow');if(h)pts.push({y:h.offsetTop+h.offsetHeight/2,col:'var(--c1)',start:true});
+    ids.forEach(id=>{const r=document.getElementById(id);if(!r||!r.getClientRects().length)return;
+      const c=r.querySelector('.card').getBoundingClientRect();
+      pts.push({y:c.top+c.height/2-gr.top,x2:c.left-gr.left+OX,col:getComputedStyle(r).getPropertyValue('--mkc').trim()||'var(--c1)',mode:r.classList.contains('mode'),sub:r.classList.contains('sub')});});
+    rail.setAttribute('viewBox',`0 0 ${OX} ${g.offsetHeight}`);rail.setAttribute('height',g.offsetHeight);
+    const X=20,cs=getComputedStyle(document.documentElement);
+    const cv=v=>v.startsWith('var(')?cs.getPropertyValue(v.slice(4,-1)).trim():v;
+    let out='';
+    for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],col=a.start?'#1c1c1c':cv(a.col),ra=a.sub?5.5:(a.start?13:11),rb=b.sub?5.5:11,dash=b.mode?' stroke-dasharray="3 5"':'';
+      out+=`<line class="ln" x1="${X}" y1="${a.y+ra+2}" x2="${X}" y2="${b.y-rb-2}" stroke="${col}"${dash}/>`;
+      if(!b.sub){const m=(a.y+b.y)/2;out+=`<path class="arr" d="M${X-3.5} ${m-3} L${X} ${m+1} L${X+3.5} ${m-3}" stroke="${col}"/>`;}}
+    let n=0;
+    pts.forEach(p=>{const col=cv(p.col),r=p.sub?5.5:11;if(p.start){out+=`<circle class="halo" cx="${X}" cy="${p.y}" r="18" stroke="#1c1c1c"/><circle class="ball" cx="${X}" cy="${p.y}" r="13" fill="#1c1c1c"/><path d="M${X-3.5} ${p.y-5.5} L${X+6} ${p.y} L${X-3.5} ${p.y+5.5} Z" fill="#fff"/>`;return;}out+=`<line class="tie" x1="${X+r+2}" y1="${p.y}" x2="${p.x2}" y2="${p.y}" stroke="${col}"${p.mode?' stroke-dasharray="2 4"':''}/><circle class="ball" cx="${X}" cy="${p.y}" r="${r}" fill="${col}"${p.mode?' fill-opacity=".8"':''}/>`;if(!p.sub){n++;out+=`<text class="num" x="${X}" y="${p.y}">${n}</text>`;}});
+    rail.innerHTML=out;
+  }
+  let t;const redraw=()=>{clearTimeout(t);t=setTimeout(drawRail,260);};
+  addEventListener('resize',redraw);document.addEventListener('click',redraw);
+  new ResizeObserver(redraw).observe(document.getElementById('grid'));
+  if(document.fonts)document.fonts.ready.then(drawRail);setTimeout(drawRail,50);
+  const grid=document.getElementById('grid'),tabs=[...document.querySelectorAll('.tabs [role=tab]')];
+  tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',String(x===t)));grid.dataset.view=t.dataset.mode;}));
+  const band=document.querySelector('.hero-band'),ht=document.getElementById('heroToggle');
+  const HT={en:['Collapse header','Expand header'],ja:['ヘッダーを閉じる','ヘッダーを開く']};
+  const htLabel=()=>{ht.textContent=HT[document.documentElement.lang][band.classList.contains('collapsed')?1:0];};
+  ht.onclick=()=>{const c=band.classList.toggle('collapsed');htLabel();ht.setAttribute('aria-expanded',String(!c));};
+  const i18n=[...document.querySelectorAll('[data-ja]')];i18n.forEach(el=>el.dataset.en=el.innerHTML);
+  const lb=document.getElementById('lang');
+  lb.onclick=()=>{const ja=document.documentElement.lang!=='ja';document.documentElement.lang=ja?'ja':'en';i18n.forEach(el=>{el.innerHTML=ja?el.dataset.ja:el.dataset.en;});lb.textContent=ja?'English':'日本語';htLabel();redraw();};
+  const root=document.documentElement;
+  document.getElementById('theme').onclick=()=>{
+    const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme=dark?'light':'dark';
+  };
+  /* screenshots: drop a file at the data-src path and it shows; otherwise the frame stays an empty slot */
+  document.querySelectorAll('.shot').forEach(f=>{
+    const img=f.querySelector('img');img.onload=()=>f.classList.add('has');img.src=f.dataset.src;
+  });
+})();
+</script>
+</body>
+</html>
