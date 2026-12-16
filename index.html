@@ -189,6 +189,8 @@ html[lang="ja"] .claims li{white-space:normal}
 .row.open .sum{display:none}
 .pair{display:none;grid-column:2 / span 2;grid-template-columns:subgrid;align-items:stretch}
 .row.open .pair{display:grid}
+.desc{grid-column:2 / span 3;align-self:center;margin:0;font-size:14px;line-height:1.4;color:var(--text);max-width:82ch}
+.row.open .desc{display:none}
 .det{display:none}
 .row.open .det{display:block;animation:in .22s ease-out;background:var(--card);border:1px solid var(--card-line);border-radius:8px;padding:12px 14px;box-shadow:var(--card-shadow);align-self:start}
 .row.open .pair .det{align-self:stretch}
@@ -238,6 +240,7 @@ html[lang="ja"] .claims li{white-space:normal}
 .rail .arr{fill:none;stroke-width:1.5;stroke-opacity:.8;stroke-linecap:round;stroke-linejoin:round}
 .grid{--cols:minmax(200px,22%) minmax(0,1fr) minmax(0,1fr);--gap:28px}
   .hrow .h4,.cell.shotc{display:none}
+  .desc{grid-column:2 / span 2}
 }
 @media (max-width:760px){
   .page{padding:24px 16px 48px}
@@ -347,6 +350,7 @@ html[lang="ja"] .claims li{white-space:normal}
         <span class="ch"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6l5 5 5-5"/></svg></span>
       </button>
     </div>
+    <p class="desc" data-ja="戦略の土台となるすべて。プロフィール、資料、ガイド付きインタビューを一度にまとめ、後続のすべてのステージへ。">Everything the strategy rests on: profile, documents and a guided interview, structured once for every later stage.</p>
     <div class="pair">
     <div class="cell det" id="context-d">
       <ul>
@@ -379,6 +383,7 @@ html[lang="ja"] .claims li{white-space:normal}
       </button>
       <span class="stem" aria-hidden="true"></span>
     </div>
+    <p class="desc" data-ja="コンテキストから選択までの3ステップ：分析、診断、戦略代替案。">Three steps from context to a choice: analysis, diagnosis, alternatives.</p>
   </section>
 
   <!-- 2a · Analysis step -->
@@ -390,6 +395,7 @@ html[lang="ja"] .claims li{white-space:normal}
         <span class="ch"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6l5 5 5-5"/></svg></span>
       </button>
     </div>
+    <p class="desc" data-ja="フレームワークごとの内部・外部分析と、それを裏づけるリサーチ。">Internal and external analysis, framework by framework, backed by research.</p>
     <div class="pair">
     <div class="cell det" id="analysis-1-d">
       <ul>
@@ -420,6 +426,7 @@ html[lang="ja"] .claims li{white-space:normal}
         <span class="ch"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6l5 5 5-5"/></svg></span>
       </button>
     </div>
+    <p class="desc" data-ja="分析が示すもの：ギャップ、その原因、そして鍵となる課題。">What the analysis adds up to: the gaps, their causes and the key challenge.</p>
     <div class="pair">
     <div class="cell det" id="diagnosis-d">
       <ul>
@@ -451,6 +458,7 @@ html[lang="ja"] .claims li{white-space:normal}
         <span class="ch"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6l5 5 5-5"/></svg></span>
       </button>
     </div>
+    <p class="desc" data-ja="現実的で順位づけできる選択肢。戦略の軸となる案はクライアントが選ぶ。">Real, rankable ways forward; the client picks the one the strategy is built on.</p>
     <div class="pair">
     <div class="cell det" id="alternatives-d">
       <ul>
@@ -481,6 +489,7 @@ html[lang="ja"] .claims li{white-space:normal}
         <span class="ch"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6l5 5 5-5"/></svg></span>
       </button>
     </div>
+    <p class="desc" data-ja="根拠から組み上げた戦略を、複数の形式で提供。">The full strategy, assembled from the evidence and delivered in several formats.</p>
     <div class="pair">
     <div class="cell det" id="strategy-d">
       <ul>
@@ -510,6 +519,7 @@ html[lang="ja"] .claims li{white-space:normal}
         <span class="ch"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6l5 5 5-5"/></svg></span>
       </button>
     </div>
+    <p class="desc" data-ja="戦略をロードマップ、90日計画、タスクにまで落とし込み、実行へつなぐ。">The strategy broken down into a roadmap, a 90-day plan and tasks, ready for execution.</p>
     <div class="pair">
     <div class="cell det" id="implementation-d">
       <ul>
@@ -545,6 +555,7 @@ html[lang="ja"] .claims li{white-space:normal}
         <span class="ch"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6l5 5 5-5"/></svg></span>
       </button>
     </div>
+    <p class="desc" data-ja="計画を実行し、生かし続ける場所。">Where the plan is carried out and kept alive.</p>
     <div class="pair">
     <div class="cell det" id="execution-d">
       <ul>
@@ -578,6 +589,7 @@ html[lang="ja"] .claims li{white-space:normal}
         <span class="ch"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6l5 5 5-5"/></svg></span>
       </button>
     </div>
+    <p class="desc" data-ja="戦略がアウトプットではなく成果を生んでいるかを追跡する。">Tracks whether the strategy delivers the outcome, not just the output.</p>
     <div class="pair">
     <div class="cell det" id="performance-d">
       <ul>
