@@ -285,10 +285,10 @@ html[lang="ja"] .claims li{white-space:normal}
   <div class="hero-top">
     <div class="hero-l">
       <div class="kick"><span class="mpill st" data-ja="戦略モード">Strategy mode</span></div>
-      <h1>Legacy Architect: <em>Strategy Accelerator</em></h1>
+      <h1 data-ja="レガシー・アーキテクト：<em>ストラテジー・アクセラレーター</em>">Legacy Architect: <em>Strategy Accelerator</em></h1>
       <ul class="dek">
-        <li><span class="mpill ex" data-ja="実行モード">Execution mode</span>Legacy Architect: Execution Citadel</li>
-        <li><span class="mpill mo" data-ja="モニタリングモード">Monitoring mode</span>Legacy Architect: Performance Watchtower</li>
+        <li><span class="mpill ex" data-ja="実行モード">Execution mode</span><span data-ja="レガシー・アーキテクト：エグゼキューション・シタデル">Legacy Architect: Execution Citadel</span></li>
+        <li><span class="mpill mo" data-ja="モニタリングモード">Monitoring mode</span><span data-ja="レガシー・アーキテクト：パフォーマンス・ウォッチタワー">Legacy Architect: Performance Watchtower</span></li>
       </ul>
     </div>
   </div>
@@ -614,7 +614,7 @@ html[lang="ja"] .claims li{white-space:normal}
 </div>
 
 <footer class="ft">
-  <span class="k">Legacy Architect · Strategy Accelerator</span>
+  <span class="k" data-ja="レガシー・アーキテクト · ストラテジー・アクセラレーター">Legacy Architect · Strategy Accelerator</span>
   <span class="k" data-ja="4つのステージ・2つのモード・1つのシステム">Four stages · two modes · one system</span>
 </footer>
 
@@ -660,7 +660,7 @@ html[lang="ja"] .claims li{white-space:normal}
   ht.onclick=()=>{const c=band.classList.toggle('collapsed');htLabel();ht.setAttribute('aria-expanded',String(!c));};
   const i18n=[...document.querySelectorAll('[data-ja]')];i18n.forEach(el=>el.dataset.en=el.innerHTML);
   const lb=document.getElementById('lang');
-  lb.onclick=()=>{const ja=document.documentElement.lang!=='ja';document.documentElement.lang=ja?'ja':'en';i18n.forEach(el=>{el.innerHTML=ja?el.dataset.ja:el.dataset.en;});lb.textContent=ja?'English':'日本語';htLabel();redraw();};
+  lb.onclick=()=>{const ja=document.documentElement.lang!=='ja';document.documentElement.lang=ja?'ja':'en';i18n.forEach(el=>{el.innerHTML=ja?el.dataset.ja:el.dataset.en;});lb.textContent=ja?'English':'日本語';document.title=ja?'レガシー・アーキテクト：ストラテジー・アクセラレーター':'Legacy Architect: Strategy Accelerator';htLabel();redraw();};
   const root=document.documentElement;
   document.getElementById('theme').onclick=()=>{
     const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
