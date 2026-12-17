@@ -100,15 +100,22 @@ html[lang="ja"] .dek{font-size:17px}
 html[lang="ja"] .ptabs button{font-family:"Noto Serif JP",var(--serif)}
 .view[hidden]{display:none}
 /* pilots view */
-.pilots .lead{max-width:62ch;margin:0 0 28px}
+.pilots .lead{margin:0 0 28px}
 .pilots .lead .k{display:block;margin-bottom:10px;color:var(--accent-ink)}
-.pilots .lead h2{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margin:0 0 10px;color:var(--ink)}
+.pilots .lead h2{font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.2;margin:0 0 10px;color:var(--ink)}
+.pilots .lead h2{max-width:none}
+.pilots .lead h2 em{font-size:40px;line-height:1;font-weight:500}
+html[lang="ja"] .pilots .lead h2{font-family:"Noto Serif JP",var(--serif)}
+html[lang="ja"] .pilots .lead h2 em{font-size:32px}
 .pilots .lead h2 em{font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.pilots .lead p{margin:0;color:var(--muted);font-style:italic}
+.pilots .lead p{margin:0;max-width:62ch;color:var(--muted);font-style:italic}
 /* workflow chain */
 .wfbox{position:relative;max-width:1200px;margin:0 0 40px;padding:22px 0 22px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
 .wf{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:30px}
 .ph{display:flex;align-items:center;gap:18px}
+.pl{flex:0 0 200px;display:flex;align-items:flex-start;gap:10px}
+.pl .k{display:block;color:var(--ink);margin:5px 0 3px;font-size:9.5px}
+.pl p{margin:0;font-size:12px;line-height:1.35;color:var(--muted)}
 .pn{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-family:var(--mono);font-size:12px;font-weight:500;display:grid;place-items:center;box-shadow:0 0 0 3px var(--bg)}
 .cards{list-style:none;margin:0;padding:0;flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:30px;row-gap:30px}
 .wf .st{position:relative;padding:9px 11px 10px;border-radius:8px;background:color-mix(in srgb,var(--mkc) 11%,rgba(255,255,255,.4));-webkit-backdrop-filter:blur(7px) saturate(1.3);backdrop-filter:blur(7px) saturate(1.3);border:1px solid rgba(255,255,255,.85);box-shadow:0 1px 2px rgba(22,22,22,.04),inset 0 0 0 1px rgba(22,22,22,.03)}
@@ -137,7 +144,7 @@ html[lang="ja"] .grp .lg > span{letter-spacing:.08em}
 :root[data-theme="dark"] .wf .st{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
 :root[data-theme="dark"] .wf .st.end{background:transparent;border-color:var(--faint)}
 @media (max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){.cards{grid-template-columns:1fr;row-gap:30px}.ph{align-items:flex-start;gap:12px}.pn{margin-top:14px}.grp{padding:10px 22px 12px}.grp .lg{margin-bottom:10px}}
+@media (max-width:760px){.cards{grid-template-columns:1fr;row-gap:30px}.ph{flex-direction:column;align-items:stretch;gap:12px}.pl{flex:none}.grp{padding:10px 22px 12px}.grp .lg{margin-bottom:10px}}
 @media (max-width:760px){.ptabs{flex-wrap:wrap;row-gap:8px;margin-bottom:20px}.pctl{margin-left:0;width:100%;justify-content:flex-start}.ptabs button{font-size:15px;margin-right:22px}}
 @media print{.ptabs{display:none}.view[hidden]{display:block}}
 .bar{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin:0 0 14px}
@@ -680,15 +687,16 @@ html[lang="ja"] .claims ul{font-size:13px}
 <div class="view pilots" id="view-pilots" role="tabpanel" hidden>
   <div class="lead">
     <span class="k" data-ja="プロセス">Process</span>
-    <h2 data-ja="デザインパートナー・<em>パイロット</em>">Design Partners <em>Pilots</em></h2>
-    <p data-ja="初回ミーティングから継続サポートまでの8ステップ。">Eight steps from first meeting to ongoing support.</p>
+    <h2 data-ja="<em>パイロット</em>：デザインパートナー 岡山"><em>Pilots</em>: Design Partners Okayama</h2>
+    <p data-ja="初回ミーティングから継続サポートまで、シンプルな3つのステージ。">Three simple stages from first meeting to ongoing support.</p>
   </div>
 
   <div class="wfbox">
   <svg class="wfsvg" id="wfsvg" aria-hidden="true"></svg>
   <b class="loop" id="wfloop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5M4 13a8 8 0 0 0 14.5 4.5"/><path d="M20 4v7h-7M4 20v-7h7"/></svg><span data-ja="イテレーション">Iterate</span></b>
   <ol class="wf" id="wf" aria-label="Pilot workflow">
-    <li class="ph"><span class="pn">1</span>
+    <li class="ph">
+      <div class="pl"><span class="pn">1</span><div><span class="k" data-ja="ステージ1">Stage 1</span><p data-ja="ニーズを把握し、ソリューションを調整する">Understand the need and tailor the solution</p></div></div>
       <ol class="cards">
         <li class="st" style="--mkc:var(--c1)">
           <div class="hd"><span class="n">01</span><span class="t" data-ja="初日 · 1回">Day 1 · 1 meeting</span></div>
@@ -702,7 +710,8 @@ html[lang="ja"] .claims ul{font-size:13px}
         </li>
       </ol>
     </li>
-    <li class="ph"><span class="pn">2</span>
+    <li class="ph">
+      <div class="pl"><span class="pn">2</span><div><span class="k" data-ja="ステージ2">Stage 2</span><p data-ja="対面でパイロットを実施。コンテキストから戦略の選択まで">Run the pilot on site, from context to a chosen strategy</p></div></div>
       <div class="grp">
         <div class="lg"><span data-ja="パイロット実施 · ユーザーと対面で">Pilot run · on site with the user</span><span class="t" data-ja="約4週間">≈ 4 weeks</span></div>
         <ol class="cards">
@@ -729,7 +738,8 @@ html[lang="ja"] .claims ul{font-size:13px}
         </ol>
       </div>
     </li>
-    <li class="ph"><span class="pn">3</span>
+    <li class="ph">
+      <div class="pl"><span class="pn">3</span><div><span class="k" data-ja="ステージ3">Stage 3</span><p data-ja="実行モードへ引き渡し、継続的にサポートする">Hand over to Execution mode and keep supporting</p></div></div>
       <ol class="cards">
         <li class="st" style="--mkc:var(--c4)" data-link="dash">
           <div class="hd"><span class="n">07</span><span class="t" data-ja="1週間">1 week</span></div>
