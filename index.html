@@ -100,15 +100,29 @@ html[lang="ja"] .dek{font-size:17px}
 html[lang="ja"] .ptabs button{font-family:"Noto Serif JP",var(--serif)}
 .view[hidden]{display:none}
 /* pilots view */
-.pilots .lead{margin:0 0 28px}
-.pilots .lead .k{display:block;margin-bottom:10px;color:var(--accent-ink)}
-.pilots .lead h2{font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.2;margin:0 0 10px;color:var(--ink)}
+.pilots .lead,.diff .lead{margin:0 0 28px}
+.pilots .lead .k,.diff .lead .k{display:block;margin-bottom:10px;color:var(--accent-ink)}
+.pilots .lead h2,.diff .lead h2{font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.2;margin:0 0 10px;color:var(--ink)}
 .pilots .lead h2{max-width:none}
 .pilots .lead h2 em{font-size:40px;line-height:1;font-weight:500}
+.diff .lead h2 em{font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 html[lang="ja"] .pilots .lead h2{font-family:"Noto Serif JP",var(--serif)}
 html[lang="ja"] .pilots .lead h2 em{font-size:32px}
 .pilots .lead h2 em{font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.pilots .lead p{margin:0;max-width:62ch;color:var(--muted);font-style:italic}
+.pilots .lead p,.diff .lead p{margin:0;max-width:62ch;color:var(--muted);font-style:italic}
+/* differentiators */
+.dlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.ditem{display:grid;grid-template-columns:minmax(220px,30%) minmax(0,1fr);column-gap:40px;padding:24px 0;border-bottom:1px solid var(--hair)}
+.dhead{display:flex;align-items:flex-start;gap:14px}
+.dn{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--accent-ink);padding-top:5px}
+.ditem h3{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.2;margin:0;color:var(--ink)}
+html[lang="ja"] .ditem h3{font-family:"Noto Serif JP",var(--serif);font-size:18px}
+.dbody{margin:0;max-width:62ch;font-size:14.5px;line-height:1.5;color:var(--text)}
+ul.dbody{padding:0;list-style:none}
+ul.dbody li{position:relative;padding-left:14px;margin-bottom:6px}
+ul.dbody li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--c3)}
+.dbody.todo{color:var(--muted);font-style:italic}
+@media (max-width:760px){.ditem{grid-template-columns:1fr;row-gap:12px;padding:18px 0}}
 /* workflow chain */
 .wfbox{position:relative;max-width:1200px;margin:0 0 40px;padding:22px 0 22px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
 .wf{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:34px}
@@ -379,6 +393,7 @@ html[lang="ja"] .claims ul{font-size:13px}
 <div class="ptabs" role="tablist" aria-label="Page">
   <button type="button" role="tab" aria-selected="true" aria-controls="view-platform" data-view="platform" data-ja="プラットフォーム概要">Platform Overview</button>
   <button type="button" role="tab" aria-selected="false" aria-controls="view-pilots" data-view="pilots" data-ja="パイロットプロセス">Pilot Process</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="view-differentiators" data-view="differentiators" data-ja="差別化要因">Differentiators</button>
   <div class="ctl pctl">
     <button type="button" id="theme" aria-label="Switch theme" data-ja="テーマ">Theme</button>
     <button type="button" id="lang" aria-label="Switch language">日本語</button>
@@ -750,6 +765,32 @@ html[lang="ja"] .claims ul{font-size:13px}
   </ol>
   </div>
 </div>
+</div>
+
+<div class="view diff" id="view-differentiators" role="tabpanel" hidden>
+  <div class="lead">
+    <span class="k" data-ja="差別化要因">Differentiators</span>
+    <h2 data-ja="レガシー・アーキテクトが<em>違う</em>理由">What makes Legacy Architect <em>different</em></h2>
+    <p data-ja="3つの観点：HAICの優位性、戦略的組織メモリー、競争優位性。">Three angles: the advantage of HAIC, strategic organizational memory, and competitive edge.</p>
+  </div>
+  <ol class="dlist">
+    <li class="ditem">
+      <div class="dhead"><span class="dn">01</span><h3 data-ja="HAICの優位性">The advantage of HAIC</h3></div>
+      <ul class="dbody">
+        <li data-ja="AIが仕事を加速し、人の仕事を拡張する">AI accelerates work and augments human work</li>
+        <li data-ja="人が判断を担い、AIの力を引き出す">Humans retain judgement and amplify AI</li>
+        <li data-ja="LLMにとどまらない堅牢なガードレールとエンジニアリングで、信頼性を高め、誤りを減らす">Robust guardrails and engineering beyond LLMs, for credibility and fewer errors</li>
+      </ul>
+    </li>
+    <li class="ditem">
+      <div class="dhead"><span class="dn">02</span><h3 data-ja="戦略的組織メモリー">Strategic Organizational Memory</h3></div>
+      <p class="dbody todo" data-ja="内容は準備中です。">Content to come.</p>
+    </li>
+    <li class="ditem">
+      <div class="dhead"><span class="dn">03</span><h3 data-ja="競争優位性">Competitive Edge</h3></div>
+      <p class="dbody todo" data-ja="内容は準備中です。">Content to come.</p>
+    </li>
+  </ol>
 </div>
 
 <footer class="ft">
